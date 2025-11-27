@@ -1,0 +1,28 @@
+{
+  "name": "controlup",
+  "version": "1.0.0",
+  "description": "ControlUP - Automation Home Test",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test tests/ui",
+    "test:api": "playwright test tests/api"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/antonkushpil/controlup.git"
+  },
+  "keywords": [],
+  "author": "Anton Kushpil",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/antonkushpil/controlup/issues"
+  },
+  "homepage": "https://github.com/antonkushpil/controlup#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^24.10.1"
+  }
+}
