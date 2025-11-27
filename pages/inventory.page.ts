@@ -4,7 +4,7 @@ import { Page, Locator } from '@playwright/test';
 export class InventoryPage extends BasePage {
   readonly inventoryItems: Locator;
   readonly cartBadge: Locator;
-  readonly addToCartButton: Locator;
+  readonly addToCartButtons: Locator;
   readonly removeButton: Locator;
   readonly removeButtons: Locator;
 
@@ -12,7 +12,7 @@ export class InventoryPage extends BasePage {
     super(page);
     this.inventoryItems = page.locator('[data-test="inventory-item"]');
     this.cartBadge = page.locator('[data-test="shopping-cart-badge"]');
-    this.addToCartButton = page.locator('[data-test="add-to-cart-sauce-labs-backpack"]');
+    this.addToCartButtons = page.locator('[data-test*="add-to-cart-sauce-labs"]');
     this.removeButton = page.locator('[data-test="remove-sauce-labs-backpack"]');
     this.removeButtons = page.locator('[data-test*="remove"]');
   }
@@ -21,9 +21,10 @@ export class InventoryPage extends BasePage {
     return await this.inventoryItems.count();
   }
 
-  async addFirstItemToCart() {
-    const firstAddToCartButton = this.inventoryItems.first().locator('button');
-    await firstAddToCartButton.click();
+  async addItemsToCart(count: string) {
+    for (let i = 0; i < Number(count); i++) {
+      await this.addToCartButtons.first().click();
+    }
   }
 
   async getCartBadgeText() {
